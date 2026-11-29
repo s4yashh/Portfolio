@@ -6,6 +6,7 @@ interface Project {
   title: string
   description: string
   contribution: string
+  highlights: string[]
   image: string
   tags: string[]
   link: string
@@ -26,7 +27,6 @@ function ProjectCard({
   return (
     <article className={`project-item ${index === 0 ? "project-featured" : ""}`}>
       <div className="relative flex flex-col md:flex-row">
-        {/* Image panel */}
         <div className="relative w-full md:w-[38%] shrink-0 p-5 md:p-6 md:pr-0">
           <div className="relative aspect-video md:aspect-[4/3] w-full overflow-hidden rounded-xl border border-foreground/8 bg-foreground/[0.02]">
             <Image
@@ -41,9 +41,7 @@ function ProjectCard({
           </div>
         </div>
 
-        {/* Content panel */}
         <div className="flex flex-col justify-center px-5 pb-6 pt-1 md:px-8 md:py-10 md:pl-6 md:w-[62%]">
-          {/* Title and tags row */}
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl md:text-3xl">
@@ -59,13 +57,14 @@ function ProjectCard({
 
           <p className="project-tags">{project.tags.join(" · ")}</p>
 
-          {/* Description */}
           <p className="mt-4 text-sm leading-7 text-foreground/68 sm:text-base">
             {project.description}
           </p>
           <p className="project-contribution"><span>Contribution</span>{project.contribution}</p>
+          <ul className="project-highlights" aria-label={`${project.title} engineering highlights`}>
+            {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
 
-          {/* Actions */}
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {project.link && (
               <a
@@ -77,6 +76,7 @@ function ProjectCard({
                 <Github size={14} />
                 Code
                 <ArrowUpRight size={12} className="opacity-50" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
             {project.demo && (
@@ -89,6 +89,7 @@ function ProjectCard({
                 <ExternalLink size={14} />
                 Live
                 <ArrowUpRight size={12} className="opacity-50" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
           </div>

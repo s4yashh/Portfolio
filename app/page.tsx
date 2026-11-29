@@ -8,17 +8,25 @@ const projects = [
     id: 1,
     title: "GitOrg",
     description: "A web dashboard for searching GitHub organizations and exploring their repositories through the GitHub API.",
-    contribution: "Designed the dashboard experience, API integration, caching, loading states, and error handling.",
+    contribution: "Designed the dashboard experience and implemented the API integration, caching strategy, loading states, and error handling.",
+    highlights: [
+      "Transforms GitHub organization data into a focused repository-exploration workflow.",
+      "Handles loading, empty, and error states so the interface remains useful beyond the ideal path.",
+    ],
     image: "gitorg.png",
-    tags: ["Web Dashboard", "GitHub API", "API Caching"],
+    tags: ["GitHub API", "API Caching", "Responsive UI"],
     link: "https://github.com/s4yashh/GitHubDashboard",
     demo: "https://gitorg.suyashh.me",
   },
   {
     id: 2,
-    title: "Habit Tracker Web App",
-    description: "A full-stack habit tracking application with daily and weekly check-ins, streaks, and social activity feeds.",
-    contribution: "Built authentication, protected routes, product features, and the responsive interface.",
+    title: "Habit Tracker",
+    description: "A full-stack habit tracker for creating routines, recording daily and weekly check-ins, maintaining streaks, and following friends' activity.",
+    contribution: "Built the protected product experience across authentication, authorization, data modeling, habit workflows, and responsive interface design.",
+    highlights: [
+      "Uses JWT-based authorization to protect individual accounts and private habit data.",
+      "Models users, habits, completions, friendships, and activity with PostgreSQL and Prisma.",
+    ],
     image: "habit-tracker.png",
     tags: ["Next.js 14", "PostgreSQL", "Prisma", "JWT"],
     link: "https://github.com/s4yashh/Health-Tracker",
@@ -33,7 +41,11 @@ const experiences = [
     role: "Software Developer Intern",
     period: "Sep 2025 – Present",
     location: "Remote",
-    description: "Built an AI-powered interview platform with real-time feedback. Optimized the Supabase schema for authentication and interview data, and integrated Gemini for speech-to-text transcription and analysis.",
+    description: "Contributing to an AI-powered interview platform with real-time feedback workflows.",
+    highlights: [
+      "Working across Supabase data modeling and NextAuth.js authentication.",
+      "Supporting Gemini-powered speech transcription and interview analysis.",
+    ],
     tech: ["Next.js", "Supabase", "NextAuth.js", "Gemini API", "TypeScript"],
   },
   {
@@ -42,7 +54,11 @@ const experiences = [
     role: "Full Stack Web Development Intern",
     period: "Oct 2025 – Present",
     location: "Remote",
-    description: "Developed SuperMall, a marketplace platform with product management, vendor analytics, order management, RESTful APIs, and payment gateway integration.",
+    description: "Contributing to SuperMall, a marketplace platform built to help merchants manage products and orders online.",
+    highlights: [
+      "Building responsive product-management and vendor-dashboard flows.",
+      "Integrating APIs for uploads, inventory tracking, and order handling.",
+    ],
     tech: ["React", "Node.js", "MongoDB", "Express", "TypeScript"],
   },
   {
@@ -51,7 +67,8 @@ const experiences = [
     role: "Open Source Contributor",
     period: "Oct 2025",
     location: "Remote",
-    description: "Contributed six merged pull requests across cross-platform open-source repositories, fixing bugs and solving issues.",
+    description: "Contributed six merged pull requests across cross-platform open-source repositories.",
+    highlights: ["Fixed bugs and resolved issues in public codebases."],
     tech: [],
   },
   {
@@ -60,40 +77,40 @@ const experiences = [
     role: "Junior Core Member",
     period: "Jan 2024 – Present",
     location: "Vellore, India",
-    description: "Organized hackathons and coding workshops for 100+ students, and built and maintained the club website and internal event tools.",
+    description: "Organized hackathons and coding workshops for 100+ students while supporting the club's digital presence.",
+    highlights: ["Built and maintained the club website and internal event tools."],
     tech: [],
   },
 ]
 
 const skillGroups = [
-  ["Languages", "HTML · CSS · JavaScript · Swift · SQL"],
-  ["Frontend", "React · React Native · SwiftUI · Tailwind CSS"],
-  ["Backend", "Node.js · REST APIs · MVC · Authentication"],
-  ["Databases", "MongoDB"],
-  ["DevOps & Cloud", "AWS · Docker · Kubernetes · CI/CD · Caching"],
-  ["Tools", "Git · GitHub · Unit Testing"],
+  ["Languages", "TypeScript · JavaScript · SQL"],
+  ["Frontend", "React · Next.js · Tailwind CSS · Responsive UI"],
+  ["Backend", "Node.js · Express · REST APIs · Authentication"],
+  ["Data", "PostgreSQL · Prisma · MongoDB · Supabase"],
+  ["Delivery", "Git · GitHub · Vercel · API Caching"],
 ]
 
 export default function Portfolio() {
   return (
     <div className="site-layout">
       <Navbar />
-      <main>
+      <main id="main-content">
         <section id="home" className="hero section-shell">
           <div className="hero-copy">
             <p className="eyebrow">Software Developer · Computer Science Student</p>
             <h1><span>SUYASH</span><span>SINGH</span></h1>
-            <p className="hero-role">Full Stack Developer <span>/</span> Computer Science Student</p>
-            <p className="hero-intro">I build software, web applications, and practical digital experiences while exploring technology and solving real problems.</p>
+            <p className="hero-role">Full-Stack Developer <span>/</span> Computer Science Student</p>
+            <p className="hero-intro">I build thoughtful web products with reliable foundations, clear interfaces, and practical problem-solving.</p>
             <div className="hero-actions">
               <a className="button button-dark" href="#projects">View my work <ArrowUpRight size={16} /></a>
-              <a className="text-link" href="https://drive.google.com/file/d/1_bTiCSB2bz_Kvl9ZA_QSBh0G1ulrAA5x/view?usp=sharing" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} /></a>
+              <a className="text-link" href="/Suyash-Singh-Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
           <div className="hero-meta">
             <span className="status-dot" />
             <span>Available for opportunities</span>
-            <span className="hero-location">Vellore, India · Interested in full stack development, AI, and system design</span>
+            <span className="hero-location">Vellore, India · Interested in full-stack development, AI, and systems</span>
           </div>
         </section>
 
@@ -101,17 +118,17 @@ export default function Portfolio() {
         <ProjectsSection projects={projects} />
 
         <section id="skills" className="section-shell content-section">
-          <div className="section-heading"><p className="eyebrow">03 / Skills</p><h2>Tools for building well.</h2></div>
+          <div className="section-heading"><p className="eyebrow">03 / Skills</p><h2>Tools I use to ship.</h2></div>
           <div className="skill-list">{skillGroups.map(([category, skills]) => <div className="skill-row" key={category}><span>{category}</span><strong>{skills}</strong></div>)}</div>
         </section>
 
         <section id="contact" className="section-shell contact-section">
-          <div className="section-heading"><p className="eyebrow">04 / Contact</p><h2>Let&apos;s make something useful.</h2></div>
-          <div className="contact-row"><p className="lead-copy">Have a project, opportunity, or idea in mind? I&apos;d be glad to hear from you.</p><div className="contact-links"><a href="mailto:singhsuyash012@gmail.com">Email <ArrowUpRight size={15} /></a><a href="tel:+917985043880">+91 79850 43880 <ArrowUpRight size={15} /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a><a href="https://twitter.com/S4yash" target="_blank" rel="noreferrer">Twitter <ArrowUpRight size={15} /></a></div></div>
+          <div className="section-heading"><p className="eyebrow">04 / Contact</p><h2>Let&apos;s build something useful.</h2></div>
+          <div className="contact-row"><p className="lead-copy">Have a project, opportunity, or idea in mind? I&apos;d be glad to hear from you.</p><address className="contact-links"><a href="mailto:singhsuyash012@gmail.com">Email <ArrowUpRight size={15} aria-hidden="true" /></a><a href="tel:+917985043880">+91 79850 43880 <ArrowUpRight size={15} aria-hidden="true" /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a></address></div>
         </section>
       </main>
 
-      <footer className="site-footer"><span>Suyash Singh</span><span>© {new Date().getFullYear()}</span><div><a href="mailto:singhsuyash012@gmail.com"><Mail size={15} /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer"><Github size={15} /></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer"><Linkedin size={15} /></a></div></footer>
+      <footer className="site-footer"><span>Suyash Singh</span><span>© {new Date().getFullYear()}</span><div><a href="mailto:singhsuyash012@gmail.com" aria-label="Email Suyash Singh"><Mail size={15} aria-hidden="true" /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer" aria-label="Suyash Singh on GitHub"><Github size={15} aria-hidden="true" /></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer" aria-label="Suyash Singh on LinkedIn"><Linkedin size={15} aria-hidden="true" /></a></div></footer>
     </div>
   )
 }

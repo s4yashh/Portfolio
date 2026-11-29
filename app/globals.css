@@ -27,6 +27,7 @@
 
   a { color: inherit; text-decoration: none; }
   button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid hsl(var(--accent)); outline-offset: 4px; }
 }
 
 @layer components {
@@ -39,6 +40,10 @@
     margin: 0 auto;
     padding: 2rem;
   }
+
+  .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 50; transform: translateY(-200%); background: hsl(var(--foreground)); color: hsl(var(--background)); padding: 0.7rem 0.9rem; font-size: 0.85rem; font-weight: 600; transition: transform 160ms ease; }
+  .skip-link:focus { transform: translateY(0); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
   .site-sidebar {
     position: sticky;
@@ -116,6 +121,9 @@
   .project-item .text-sm.leading-7 { max-width: 38rem; margin-top: 1.2rem; color: hsl(var(--muted)); line-height: 1.7; }
   .project-contribution { max-width: 38rem; margin: 0.85rem 0 0; color: hsl(var(--muted)); font-size: 0.82rem; line-height: 1.6; }
   .project-contribution span { margin-right: 0.5rem; color: hsl(var(--foreground)); font-weight: 600; }
+  .project-highlights, .experience-highlights { display: grid; gap: 0.45rem; max-width: 38rem; margin: 1rem 0 0; padding: 0; color: hsl(var(--muted)); font-size: 0.82rem; line-height: 1.6; list-style: none; }
+  .project-highlights li, .experience-highlights li { position: relative; padding-left: 1rem; }
+  .project-highlights li::before, .experience-highlights li::before { position: absolute; left: 0; color: hsl(var(--accent)); content: "•"; }
   .project-item .mt-5 { margin-top: 1.4rem; }
   .project-item .transition-colors:hover { color: hsl(var(--accent)); }
 
@@ -126,10 +134,11 @@
   .experience-company { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0 1rem; color: hsl(var(--foreground)); font-size: 0.85rem; font-weight: 550; }
   .experience-company span { display: inline-flex; align-items: center; gap: 0.25rem; color: hsl(var(--muted)); font-weight: 400; }
   .experience-content .body-copy { font-size: 0.9rem; line-height: 1.7; }
+  .experience-highlights { margin-top: 0.85rem; }
 
   .contact-section { scroll-margin-top: 2rem; border-top: 1px solid hsl(var(--line)); padding-top: 6rem; padding-bottom: 8rem; }
   .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
-  .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 0; font-style: normal; }
   .contact-links a { display: inline-flex; align-items: center; gap: 0.45rem; border-bottom: 1px solid hsl(var(--line)); padding-bottom: 0.35rem; font-size: 0.9rem; transition: color 160ms ease, border-color 160ms ease; }
   .contact-links a:hover { border-color: hsl(var(--accent)); color: hsl(var(--accent)); }
   .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid hsl(var(--line)); max-width: 76rem; padding: 1.5rem 4rem; color: hsl(var(--muted)); font-size: 0.75rem; }

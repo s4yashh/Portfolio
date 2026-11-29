@@ -7,6 +7,7 @@ interface Experience {
   period: string
   location: string
   description: string
+  highlights: string[]
   tech: string[]
 }
 
@@ -22,6 +23,9 @@ export function ExperienceStack({ experiences }: { experiences: Experience[] }) 
               <h3>{experience.role}</h3>
               <p className="experience-company">{experience.company}<span><MapPin size={13} />{experience.location}</span></p>
               <p className="body-copy">{experience.description}</p>
+              <ul className="experience-highlights">
+                {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
               {experience.tech.length > 0 && <p className="experience-tech">{experience.tech.join(" · ")}</p>}
             </div>
           </article>
