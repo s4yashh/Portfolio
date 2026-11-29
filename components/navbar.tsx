@@ -11,7 +11,7 @@ const navItems = [
   ["Contact", "contact"],
 ]
 
-const resumeHref = "https://drive.google.com/file/d/1_bTiCSB2bz_Kvl9ZA_QSBh0G1ulrAA5x/view?usp=sharing"
+const resumeHref = "/Suyash-Singh-Resume.pdf"
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -36,7 +36,7 @@ export function Navbar() {
         </nav>
 
         <div className="sidebar-bottom">
-          <a className="sidebar-resume" href={resumeHref} target="_blank" rel="noreferrer">Resume <span>↗</span></a>
+          <a className="sidebar-resume" href={resumeHref} target="_blank" rel="noreferrer">Resume <span>↗</span><span className="sr-only"> (opens in a new tab)</span></a>
           <div className="sidebar-socials">
             <a href="https://github.com/s4yashh" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15} /></a>
             <a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a>
@@ -47,15 +47,15 @@ export function Navbar() {
 
       <header className="mobile-header">
         <a href="#home" className="mobile-brand" onClick={closeMenu}>SUYASH SINGH<span className="brand-dot">.</span></a>
-        <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
+        <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-controls="mobile-navigation" aria-expanded={mobileOpen} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
           {mobileOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
       </header>
 
       {mobileOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
-          <a href={resumeHref} target="_blank" rel="noreferrer" onClick={closeMenu}>Resume ↗</a>
+          <a href={resumeHref} target="_blank" rel="noreferrer" onClick={closeMenu}>Resume ↗<span className="sr-only"> (opens in a new tab)</span></a>
           <div className="mobile-socials">
             <a href="https://github.com/s4yashh" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer">LinkedIn</a>
