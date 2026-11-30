@@ -8,7 +8,7 @@ A focused, accessible portfolio for Suyash Singh, a full-stack developer and Com
 - Project case studies with live demos, source code, and engineering highlights
 - Experience and education sections with concise, outcome-focused copy
 - Accessible keyboard focus, skip navigation, semantic headings, and labeled links
-- Optimized WebP imagery, local resume, social preview, and production metadata
+- Optimized imagery, local resume, social preview, and production metadata
 
 ## Stack
 

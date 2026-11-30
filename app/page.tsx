@@ -156,7 +156,7 @@ export default function Portfolio() {
             </div>
             <div className="hero-portrait">
               <Image
-                src="/suyash.webp"
+                src="/suyash.png"
                 alt="Portrait of Suyash Singh"
                 fill
                 sizes="(max-width: 900px) 4.75rem, 11rem"
