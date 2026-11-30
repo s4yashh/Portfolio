@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react"
+import Image from "next/image"
 
 interface Experience {
   id: number
@@ -6,6 +7,7 @@ interface Experience {
   role: string
   period: string
   location: string
+  logo: string
   description: string
   highlights: string[]
   tech: string[]
@@ -21,7 +23,10 @@ export function ExperienceStack({ experiences }: { experiences: Experience[] }) 
             <div className="experience-date">{experience.period}</div>
             <div className="experience-content">
               <h3>{experience.role}</h3>
-              <p className="experience-company">{experience.company}<span><MapPin size={13} />{experience.location}</span></p>
+              <p className="experience-company">
+                <Image src={experience.logo} alt="" width={28} height={28} className="experience-logo" />
+                {experience.company}<span><MapPin size={13} />{experience.location}</span>
+              </p>
               <p className="body-copy">{experience.description}</p>
               <ul className="experience-highlights">
                 {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}

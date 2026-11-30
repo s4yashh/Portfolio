@@ -1,4 +1,5 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react"
+import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { ExperienceStack } from "@/components/experience-stack"
 import { ProjectsSection } from "@/components/projects-section"
@@ -8,15 +9,15 @@ const projects = [
     id: 1,
     title: "GitOrg",
     description: "A web dashboard for searching GitHub organizations and exploring their repositories through the GitHub API.",
-    contribution: "Designed the dashboard experience and implemented the API integration, caching strategy, loading states, and error handling.",
+    contribution: "Designed the dashboard experience and implemented API integration with React Query caching, infinite scroll, sorting, and graceful loading, empty, and error states.",
     highlights: [
-      "Transforms GitHub organization data into a focused repository-exploration workflow.",
-      "Handles loading, empty, and error states so the interface remains useful beyond the ideal path.",
+      "Fetches and sorts repositories by stars, forks, or recent activity without redundant API calls.",
+      "Handles rate limits, missing organizations, and empty results without breaking the flow.",
     ],
-    image: "gitorg.png",
-    tags: ["GitHub API", "API Caching", "Responsive UI"],
+    image: "gitorg.webp",
+    tags: ["Next.js", "React Query", "Tailwind CSS"],
     link: "https://github.com/s4yashh/GitHubDashboard",
-    demo: "https://gitorg.suyashh.me",
+    demo: "https://githubdash.vercel.app/",
   },
   {
     id: 2,
@@ -27,10 +28,22 @@ const projects = [
       "Uses JWT-based authorization to protect individual accounts and private habit data.",
       "Models users, habits, completions, friendships, and activity with PostgreSQL and Prisma.",
     ],
-    image: "habit-tracker.png",
+    image: "habit-tracker.webp",
     tags: ["Next.js 14", "PostgreSQL", "Prisma", "JWT"],
     link: "https://github.com/s4yashh/Health-Tracker",
     demo: "https://healthmatters.vercel.app",
+  },
+  {
+    id: 3,
+    title: "Cadence PII",
+    description: "A document pipeline that extracts text from PDFs, DOCX, and PPTX, detects sensitive information, and gates which output is safe to release.",
+    contribution: "Built the modular Python pipeline, notebook walkthrough, and evaluation scripts covering extraction, redaction, verification, and audit reporting.",
+    highlights: [
+      "Replaces detected PII with typed placeholders and emits masked audit reports for review.",
+      "Keeps CLEARED text separate from REVIEW_REQUIRED and BLOCKED files so unreviewed documents never reach downstream AI.",
+    ],
+    tags: ["Python", "Docling", "spaCy", "OCR"],
+    link: "https://github.com/s4yashh/Cadence-pii",
   },
 ]
 
@@ -41,10 +54,11 @@ const experiences = [
     role: "Software Developer Intern",
     period: "Sep 2025 – Present",
     location: "Remote",
+    logo: "/jolenergy.jpeg",
     description: "Contributing to an AI-powered interview platform with real-time feedback workflows.",
     highlights: [
-      "Working across Supabase data modeling and NextAuth.js authentication.",
-      "Supporting Gemini-powered speech transcription and interview analysis.",
+      "Designing Supabase data models and NextAuth.js authentication for the interview flow.",
+      "Integrating Gemini-powered speech transcription and interview analysis into the product.",
     ],
     tech: ["Next.js", "Supabase", "NextAuth.js", "Gemini API", "TypeScript"],
   },
@@ -54,10 +68,11 @@ const experiences = [
     role: "Full Stack Web Development Intern",
     period: "Oct 2025 – Present",
     location: "Remote",
+    logo: "/unifiedmentor.jpeg",
     description: "Contributing to SuperMall, a marketplace platform built to help merchants manage products and orders online.",
     highlights: [
-      "Building responsive product-management and vendor-dashboard flows.",
-      "Integrating APIs for uploads, inventory tracking, and order handling.",
+      "Building product-management and vendor-dashboard flows for a marketplace serving rural merchants.",
+      "Integrating upload, inventory, and order APIs into responsive React interfaces.",
     ],
     tech: ["React", "Node.js", "MongoDB", "Express", "TypeScript"],
   },
@@ -67,8 +82,9 @@ const experiences = [
     role: "Open Source Contributor",
     period: "Oct 2025",
     location: "Remote",
-    description: "Contributed six merged pull requests across cross-platform open-source repositories.",
-    highlights: ["Fixed bugs and resolved issues in public codebases."],
+    logo: "/hacktoberfest.png",
+    description: "Contributed fixes to open-source repositories during Hacktoberfest.",
+    highlights: ["Collaborated with maintainers through issues and pull requests."],
     tech: [],
   },
   {
@@ -77,6 +93,7 @@ const experiences = [
     role: "Junior Core Member",
     period: "Jan 2024 – Present",
     location: "Vellore, India",
+    logo: "/adg.jpeg",
     description: "Organized hackathons and coding workshops for 100+ students while supporting the club's digital presence.",
     highlights: ["Built and maintained the club website and internal event tools."],
     tech: [],
@@ -84,11 +101,11 @@ const experiences = [
 ]
 
 const skillGroups = [
-  ["Languages", "TypeScript · JavaScript · SQL"],
+  ["Languages", "TypeScript · JavaScript · Python · SQL"],
   ["Frontend", "React · Next.js · Tailwind CSS · Responsive UI"],
   ["Backend", "Node.js · Express · REST APIs · Authentication"],
   ["Data", "PostgreSQL · Prisma · MongoDB · Supabase"],
-  ["Delivery", "Git · GitHub · Vercel · API Caching"],
+  ["Delivery", "Git · GitHub · Vercel · ESLint"],
 ]
 
 export default function Portfolio() {
@@ -97,14 +114,25 @@ export default function Portfolio() {
       <Navbar />
       <main id="main-content">
         <section id="home" className="hero section-shell">
-          <div className="hero-copy">
-            <p className="eyebrow">Software Developer · Computer Science Student</p>
-            <h1><span>SUYASH</span><span>SINGH</span></h1>
-            <p className="hero-role">Full-Stack Developer <span>/</span> Computer Science Student</p>
-            <p className="hero-intro">I build thoughtful web products with reliable foundations, clear interfaces, and practical problem-solving.</p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#projects">View my work <ArrowUpRight size={16} /></a>
-              <a className="text-link" href="/Suyash-Singh-Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <div className="hero-main">
+            <div className="hero-copy">
+              <p className="eyebrow">Software Developer · Computer Science Student</p>
+              <h1 aria-label="Suyash Singh"><span>SUYASH</span><span>SINGH</span></h1>
+              <p className="hero-role">Full-Stack Developer <span>/</span> Computer Science Student</p>
+              <p className="hero-intro">I build full-stack web products with reliable foundations and clear interfaces — from AI-assisted tools to everyday applications.</p>
+              <div className="hero-actions">
+                <a className="button button-dark" href="#projects">View my work <ArrowUpRight size={16} /></a>
+                <a className="text-link" href="/Suyash-Singh-Resume.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div className="hero-portrait">
+              <Image
+                src="/suyash.webp"
+                alt="Portrait of Suyash Singh"
+                fill
+                sizes="(max-width: 900px) 4.75rem, 11rem"
+                priority
+              />
             </div>
           </div>
           <div className="hero-meta">
@@ -115,16 +143,34 @@ export default function Portfolio() {
         </section>
 
         <ExperienceStack experiences={experiences} />
+
+        <section id="education" className="section-shell content-section">
+          <div className="section-heading"><p className="eyebrow">02 / Education</p><h2>Built on a CS foundation.</h2></div>
+          <div className="education-row">
+            <span className="education-date">Jun 2024 – May 2028</span>
+            <div>
+              <h3>B.Tech, Computer Science &amp; Engineering</h3>
+              <p className="education-detail">Vellore Institute of Technology · Cyber Security · Vellore, India · Expected 2028</p>
+            </div>
+          </div>
+        </section>
+
         <ProjectsSection projects={projects} />
 
         <section id="skills" className="section-shell content-section">
-          <div className="section-heading"><p className="eyebrow">03 / Skills</p><h2>Tools I use to ship.</h2></div>
+          <div className="section-heading"><p className="eyebrow">04 / Skills</p><h2>Tools I use to ship.</h2></div>
           <div className="skill-list">{skillGroups.map(([category, skills]) => <div className="skill-row" key={category}><span>{category}</span><strong>{skills}</strong></div>)}</div>
         </section>
 
         <section id="contact" className="section-shell contact-section">
-          <div className="section-heading"><p className="eyebrow">04 / Contact</p><h2>Let&apos;s build something useful.</h2></div>
-          <div className="contact-row"><p className="lead-copy">Have a project, opportunity, or idea in mind? I&apos;d be glad to hear from you.</p><address className="contact-links"><a href="mailto:singhsuyash012@gmail.com">Email <ArrowUpRight size={15} aria-hidden="true" /></a><a href="tel:+917985043880">+91 79850 43880 <ArrowUpRight size={15} aria-hidden="true" /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a></address></div>
+          <div className="section-heading"><p className="eyebrow">05 / Contact</p><h2>Let&apos;s build something useful.</h2></div>
+          <div className="contact-row">
+            <div>
+              <p className="lead-copy">Have a project, opportunity, or idea in mind? I&apos;d be glad to hear from you.</p>
+              <p className="contact-availability">Open to internships and junior full-stack roles · Remote or Vellore, India</p>
+            </div>
+            <address className="contact-links"><a href="mailto:singhsuyash012@gmail.com">Email <ArrowUpRight size={15} aria-hidden="true" /></a><a href="tel:+917985043880">+91 79850 43880 <ArrowUpRight size={15} aria-hidden="true" /></a><a href="https://github.com/s4yashh" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/s4yashh/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a></address>
+          </div>
         </section>
       </main>
 
