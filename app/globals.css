@@ -115,6 +115,7 @@
   .experience-company { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0 1rem; color: hsl(var(--foreground)); font-size: 0.85rem; font-weight: 550; }
   .experience-company span { display: inline-flex; align-items: center; gap: 0.25rem; color: hsl(var(--muted)); font-weight: 400; }
   .experience-logo { width: 1.75rem; height: 1.75rem; border: 1px solid hsl(var(--line)); border-radius: 0.5rem; background: hsl(0 0% 100%); object-fit: cover; }
+  .experience-company .experience-logo-fallback { display: inline-flex; align-items: center; justify-content: center; color: hsl(var(--foreground)); font-size: 0.8rem; font-weight: 700; }
   .experience-content .body-copy { font-size: 0.9rem; line-height: 1.7; }
   .experience-highlights { margin-top: 0.85rem; }
   .experience-tech { margin: 0.9rem 0 0; color: hsl(var(--accent)); font-size: 0.78rem; line-height: 1.6; }

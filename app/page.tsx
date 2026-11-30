@@ -15,7 +15,7 @@ const projects = [
       "Handles rate limits, missing organizations, and empty results without breaking the flow.",
     ],
     image: "gitorg.webp",
-    tags: ["Next.js", "React Query", "Tailwind CSS"],
+    tags: ["React", "GitHub REST API", "React Query"],
     link: "https://github.com/s4yashh/GitHubDashboard",
     demo: "https://githubdash.vercel.app/",
   },
@@ -25,8 +25,9 @@ const projects = [
     description: "A full-stack habit tracker for creating routines, recording daily and weekly check-ins, maintaining streaks, and following friends' activity.",
     contribution: "Built the protected product experience across authentication, authorization, data modeling, habit workflows, and responsive interface design.",
     highlights: [
-      "Uses JWT-based authorization to protect individual accounts and private habit data.",
+      "Uses JWT-based authorization and protected routes to keep individual accounts and habit data private.",
       "Models users, habits, completions, friendships, and activity with PostgreSQL and Prisma.",
+      "Deployed on Vercel with PostgreSQL hosted on Supabase.",
     ],
     image: "habit-tracker.webp",
     tags: ["Next.js 14", "PostgreSQL", "Prisma", "JWT"],
@@ -35,6 +36,19 @@ const projects = [
   },
   {
     id: 3,
+    title: "Amide",
+    description: "A cybersecurity platform that visualizes encrypted network traffic analysis through responsive monitoring dashboards.",
+    contribution: "Developed the frontend in a hackathon team, building interactive interfaces with Svelte and Tailwind CSS and connecting them to Flask APIs and Supabase authentication.",
+    highlights: [
+      "Built responsive dashboards that make encrypted traffic patterns explorable in real time.",
+      "Integrated frontend views with Flask APIs and Supabase authentication.",
+    ],
+    tags: ["Svelte", "Tailwind CSS", "Flask", "Supabase"],
+    link: "https://github.com/s4yashh/am4de",
+    demo: "https://am4de.vercel.app/",
+  },
+  {
+    id: 4,
     title: "Cadence PII",
     description: "A document pipeline that extracts text from PDFs, DOCX, and PPTX, detects sensitive information, and gates which output is safe to release.",
     contribution: "Built the modular Python pipeline, notebook walkthrough, and evaluation scripts covering extraction, redaction, verification, and audit reporting.",
@@ -50,34 +64,48 @@ const projects = [
 const experiences = [
   {
     id: 1,
+    company: "Loopnot Software Solutions LLP",
+    role: "Software Development Intern",
+    period: "May 2026 – Jun 2026",
+    location: "Kanpur, India",
+    description: "Contributed to a hospital management system built with React, TypeScript, Node.js, Express, Prisma, and PostgreSQL.",
+    highlights: [
+      "Built a real-time OPD queue with Socket.IO, including live updates, status synchronization, and reconnection handling.",
+      "Implemented feature-level authorization and row-level access controls for patient, doctor, and receptionist workflows.",
+      "Developed prescription search using entity extraction, symptom–medicine matching, and relevance ranking.",
+    ],
+    tech: ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Socket.IO"],
+  },
+  {
+    id: 2,
     company: "Jol Energy",
     role: "Software Developer Intern",
-    period: "Sep 2025 – Present",
+    period: "Sep 2025 – Dec 2025",
     location: "Remote",
     logo: "/jolenergy.jpeg",
-    description: "Contributing to an AI-powered interview platform with real-time feedback workflows.",
+    description: "Developed features for an AI-powered interview platform using Next.js, Supabase, and Gemini API.",
     highlights: [
-      "Designing Supabase data models and NextAuth.js authentication for the interview flow.",
-      "Integrating Gemini-powered speech transcription and interview analysis into the product.",
+      "Designed database schemas and implemented authentication with Supabase and NextAuth.js.",
+      "Integrated speech-to-text pipelines into AI-driven interview workflows.",
     ],
     tech: ["Next.js", "Supabase", "NextAuth.js", "Gemini API", "TypeScript"],
   },
   {
-    id: 2,
+    id: 3,
     company: "Unified Mentor Private Limited",
-    role: "Full Stack Web Development Intern",
-    period: "Oct 2025 – Present",
+    role: "Web Development Trainee (Project-Based)",
+    period: "Oct 2025 – Jan 2026",
     location: "Remote",
     logo: "/unifiedmentor.jpeg",
-    description: "Contributing to SuperMall, a marketplace platform built to help merchants manage products and orders online.",
+    description: "Completed project-based frontend assignments against real requirements and design specifications.",
     highlights: [
-      "Building product-management and vendor-dashboard flows for a marketplace serving rural merchants.",
-      "Integrating upload, inventory, and order APIs into responsive React interfaces.",
+      "Built responsive web pages and reusable UI components with HTML, CSS, and JavaScript.",
+      "Implemented frontend features from project requirements and design specifications.",
     ],
-    tech: ["React", "Node.js", "MongoDB", "Express", "TypeScript"],
+    tech: ["HTML", "CSS", "JavaScript"],
   },
   {
-    id: 3,
+    id: 4,
     company: "Hacktoberfest",
     role: "Open Source Contributor",
     period: "Oct 2025",
@@ -88,7 +116,7 @@ const experiences = [
     tech: [],
   },
   {
-    id: 4,
+    id: 5,
     company: "ADG-VIT",
     role: "Junior Core Member",
     period: "Jan 2024 – Present",
@@ -101,11 +129,12 @@ const experiences = [
 ]
 
 const skillGroups = [
-  ["Languages", "TypeScript · JavaScript · Python · SQL"],
-  ["Frontend", "React · Next.js · Tailwind CSS · Responsive UI"],
+  ["Languages", "Java · JavaScript · TypeScript · Python · C++ · Swift"],
+  ["Frontend", "HTML · CSS · Tailwind CSS · React · Next.js"],
   ["Backend", "Node.js · Express · REST APIs · Authentication"],
-  ["Data", "PostgreSQL · Prisma · MongoDB · Supabase"],
-  ["Delivery", "Git · GitHub · Vercel · ESLint"],
+  ["Databases", "PostgreSQL · MongoDB · SQL · Prisma"],
+  ["DevOps", "Docker · AWS · Kubernetes · CI/CD · Caching"],
+  ["Tools", "Git · GitHub · Unit Testing"],
 ]
 
 export default function Portfolio() {
@@ -151,6 +180,13 @@ export default function Portfolio() {
             <div>
               <h3>B.Tech, Computer Science &amp; Engineering</h3>
               <p className="education-detail">Vellore Institute of Technology · Cyber Security · Vellore, India · Expected 2028</p>
+            </div>
+          </div>
+          <div className="education-row">
+            <span className="education-date">Certification</span>
+            <div>
+              <h3>Introduction to Cybersecurity</h3>
+              <p className="education-detail">Cisco Networking Academy</p>
             </div>
           </div>
         </section>

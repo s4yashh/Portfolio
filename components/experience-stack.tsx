@@ -7,7 +7,7 @@ interface Experience {
   role: string
   period: string
   location: string
-  logo: string
+  logo?: string
   description: string
   highlights: string[]
   tech: string[]
@@ -24,7 +24,11 @@ export function ExperienceStack({ experiences }: { experiences: Experience[] }) 
             <div className="experience-content">
               <h3>{experience.role}</h3>
               <p className="experience-company">
-                <Image src={experience.logo} alt="" width={28} height={28} className="experience-logo" />
+                {experience.logo ? (
+                  <Image src={experience.logo} alt="" width={28} height={28} className="experience-logo" />
+                ) : (
+                  <span className="experience-logo experience-logo-fallback" aria-hidden="true">{experience.company[0]}</span>
+                )}
                 {experience.company}<span><MapPin size={13} />{experience.location}</span>
               </p>
               <p className="body-copy">{experience.description}</p>
